@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox Studios</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="A free ten-day entrepreneurship studio for students in grades 4 to 7. In person in NYC or virtual. Kids turn an idea into a real company and pitch it at Demo Day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Atkinson+Hyperlegible+Next:wght@400..800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+/* Brand: teal, blue, purple, orange. Everything else is a neutral. */
+:root{color-scheme:light;
+--teal:#49bdb3;--blue:#5d78e8;--purple:#9479d8;--orange:#f28a62;
+--bg:#f8f4ee;--paper:#fff;--ink:#161a23;--mute:#4b5060;--line:#e4ddd1;
+--head:Montserrat,system-ui,sans-serif;--gut:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:900;margin:0;letter-spacing:-.035em;text-wrap:balance}
+h1{text-wrap:wrap;font-size:clamp(35px,5vw,72px);line-height:.98}
+h2{font-size:clamp(30px,3.8vw,52px);line-height:1.02}
+h3{font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0}ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.band{padding:clamp(64px,8.5vw,124px) var(--gut)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.hand{font:400 32px/1 "Gochi Hand",cursive}
+/* The one underline on the site. Only for a phrase we want people to remember. */
+.hl{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:.2em;text-underline-offset:.12em;text-decoration-skip-ink:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:700 17px "Atkinson Hyperlegible Next",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--teal);color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+:is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.logo svg{height:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut) 0;max-width:1420px;margin:auto}
+header .logo svg{width:min(176px,40vw)}
+.back{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 12px;border-radius:12px;background:var(--paper);border:2px solid var(--ink);font-weight:700;font-size:16px;transition:transform .2s,visibility .2s}
+.back[hidden]{display:flex;visibility:hidden;transform:translateY(90px)}
+.back svg{width:38px;height:38px;margin:-4px}
+.back:hover{background:var(--teal)}
+
+/* the town is the menu */
+.hero{overflow:hidden}
+.sky{padding:clamp(24px,3vw,44px) var(--gut) 0;max-width:1420px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(32px,5vw,80px)}
+.sky h1{font-size:clamp(35px,5.35vw,76px);line-height:.96;display:contents}
+.sky h1 span{grid-column:1/-1}.sky h1 span+span{grid-column:1}
+.sky .say{padding-top:16px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.sky .say p{flex:1 1 300px;max-width:34em}
+.town svg{display:block;width:100%;height:auto;margin-bottom:-1px}
+.town a{cursor:pointer}
+.town .up{transition:transform .2s}
+.town a:hover .up{transform:translateY(-10px)}
+.town a:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+.town text{font-family:var(--head);font-weight:800}
+.town .cue{font:400 32px "Gochi Hand",cursive}
+@media(max-width:900px){.sky{display:block}.sky h1{display:block}.sky h1 span{display:inline}
+ .town{overflow-x:auto;overscroll-behavior-x:contain;margin-top:-30px}.town svg{width:1130px;max-width:none}}
+
+/* four facts in the sand */
+.dig{background:var(--orange);padding:clamp(16px,2vw,28px) var(--gut) clamp(40px,4.5vw,64px)}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 32px}
+.facts b{display:block;font:900 clamp(30px,3.2vw,44px)/1.1 var(--head);letter-spacing:-.03em}
+.facts span{font-weight:500}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* everything below the town: one heading, one line, details on tap */
+.top{max-width:720px;margin-bottom:clamp(40px,5vw,64px)}
+.top .lead{margin-top:16px;color:var(--mute)}
+summary{cursor:pointer;list-style:none;border-radius:10px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.pm::after{content:"+";display:inline-block;margin-left:.35em;font-weight:700;color:var(--mute)}
+details[open]>summary .pm::after,details[open]>.pm::after{content:"\2212"}
+.more{margin-top:28px}
+.more>summary{display:inline-block;font-weight:700;padding:10px 0}
+.more>div{padding-top:10px;display:grid;gap:14px;max-width:66ch}
+
+/* modules path */
+.board{--p:30px}
+.row{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;padding:calc(var(--p) + 34px) 64px calc(var(--p) + 44px) 0}
+.row::before{content:"";position:absolute;inset:0;border:var(--p) solid var(--orange);border-left:0;border-radius:0 70px 70px 0;pointer-events:none}
+.row.end{margin-top:calc(var(--p)*-1);direction:rtl;padding-bottom:0}
+.row.end::before{display:none}.row.end>*{direction:ltr}
+.sq{position:relative;z-index:1}
+.sq b{position:absolute;top:calc(-34px - var(--p)/2 - 25px);left:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:800 20px/1 var(--head);transition:background .15s,color .15s}
+.sq summary:hover b,.sq details[open] b{background:var(--teal);color:var(--ink)}
+.sq h3{font-size:17.5px;padding:4px 0}
+.sq p{font-size:15px;line-height:1.5;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.row,.row.end{display:block;direction:ltr;margin:0;padding:0 0 0 66px}.row::before,.row.end::before{display:block;inset:0 auto 0 10px;border:0;width:var(--p);background:var(--orange);border-radius:0}
+ .row:first-child::before{border-radius:15px 15px 0 0}.row.end::before{border-radius:0 0 15px 15px}
+ .sq{padding:16px 0}.sq b{top:-9px;left:-66px}.sq summary{position:relative}.sq p{font-size:16px}}
+
+/* builders */
+.bt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px;align-items:start}
+.b svg{width:min(100%,150px);height:auto;margin-left:-8px;transition:transform .2s}
+.b summary:hover svg{transform:translateY(-6px)}
+.b h3{font-size:17px;margin-top:10px}
+.b p{font-size:15px;line-height:1.5;color:var(--mute);margin-top:10px}
+@media(max-width:1000px){.bt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.bt{grid-template-columns:repeat(2,minmax(0,1fr))}.b p{font-size:16px}}
+
+/* demo day */
+.demo{background:var(--blue);color:#fff}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,7vw,110px);align-items:center}
+.demo h2{font-size:clamp(44px,6.4vw,90px);line-height:.92}
+.demo .say{margin-top:22px;font:800 clamp(19px,1.65vw,22px)/1.4 var(--head);max-width:22em}
+.panel{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(24px,3vw,40px)}
+.panel li{font:800 18px/1.3 var(--head);padding:9px 0}
+.panel .more{margin-top:12px}.panel .more ol{list-style:decimal;padding-left:22px}.panel .more li{font:500 16px/1.5 "Atkinson Hyperlegible Next",sans-serif;padding:3px 0}
+@media(max-width:820px){.demo .wrap{grid-template-columns:1fr}}
+
+/* the shelf */
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.shelf li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+.shelf svg{width:min(78%,180px);height:auto;margin:0 auto;align-self:end}
+.shelf i{height:14px;background:var(--ink)}
+.shelf li:first-child i{border-radius:7px 0 0 7px}.shelf li:last-child i{border-radius:0 7px 7px 0}
+.shelf div{padding:20px 20px 0 0;text-align:center}
+.shelf p{color:var(--mute);margin-top:4px;font-size:16px}
+@media(max-width:760px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf div{padding:16px 8px 40px}.shelf li:nth-child(2) i{border-radius:0 7px 7px 0}.shelf li:nth-child(3) i{border-radius:7px 0 0 7px}}
+
+/* ideas, mission, people */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(40px,7vw,110px)}
+.two h3{font-size:clamp(23px,2.3vw,31px);margin-bottom:10px}
+.two p{max-width:34em;color:var(--mute);font-size:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.mission{font:900 clamp(25px,3.3vw,46px)/1.2 var(--head);letter-spacing:-.025em;max-width:22em}
+.who .hand{font-size:38px;margin-bottom:12px;color:var(--ink)}
+.who .btn{margin-top:22px;overflow-wrap:anywhere;padding:10px 22px}
+.quiet{padding-top:0}
+
+/* form: the house */
+.house>svg{width:calc(100% + 36px);margin:0 -18px -1px;height:clamp(90px,11vw,150px)}
+.house form{border-radius:0 0 20px 20px}
+.join{background:var(--teal)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px clamp(36px,6vw,88px);align-items:start}
+.join .lead{margin:18px 0 0}
+.join .hand{margin-top:18px}
+.join .pals{margin-top:36px;width:min(100%,460px);height:auto}
+form{background:var(--paper);border-radius:20px;padding:clamp(22px,3.2vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.f{display:grid;gap:7px;font-weight:700;font-size:16px;align-content:start}
+.f.w,fieldset,.parent,form .btn,.msg{grid-column:1/-1}
+.f em{font-style:normal;font-weight:500;color:var(--mute)}
+input,select,textarea{font:16px "Atkinson Hyperlegible Next",sans-serif;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid #8a8d99;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:16px;margin-bottom:8px;padding:0}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg button{min-height:46px;min-width:56px;padding:0 15px;border-radius:12px;border:1.5px solid #8a8d99;background:#fff;font:600 16px "Atkinson Hyperlegible Next",sans-serif;color:var(--ink);cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--teal);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cnt{justify-self:end;font-weight:500;font-size:14px;color:var(--mute)}
+.parent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;background:var(--bg);border-radius:14px;padding:20px}
+.parent>p{grid-column:1/-1;font:800 17px var(--head)}
+form .btn{background:var(--orange);color:var(--ink);font-size:19px;min-height:60px}
+form .btn:hover{background:var(--ink);color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:15px;color:var(--mute);text-align:center}
+.msg.ok,.msg.err{color:var(--ink);font-weight:700;font-size:16px;border-radius:12px;padding:12px;background:var(--teal)}
+.msg.err{background:var(--orange)}
+@media(max-width:900px){.join .wrap{grid-template-columns:1fr}.join .pals{display:none}}
+@media(max-width:560px){form,.parent{grid-template-columns:1fr}}
+
+footer{padding:52px var(--gut) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+footer .logo svg{width:190px}
+footer ul{display:flex;flex-wrap:wrap;gap:4px;font-weight:600;margin-left:-12px}
+footer ul a{display:block;padding:10px 12px;border-radius:10px}
+footer ul a:hover{background:var(--teal)}
+footer small{width:100%;font-size:15px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 4586 1768" role="img" aria-label="Sandbox Studios"><path d="M248 752Q178 752 110 737Q42 722 0 698L62 549Q101 572 152.5 585Q204 598 253 598Q294 598 308.5 591Q323 584 323 572Q323 560 306 554.5Q289 549 261 546Q233 543 199.5 538.5Q166 534 132 525Q98 516 70 498Q42 480 25 449.5Q8 419 8 372Q8 320 39.5 278Q71 236 133.5 210.5Q196 185 288 185Q348 185 408 196Q468 207 511 230L449 379Q407 356 366.5 347.5Q326 339 291 339Q248 339 232.5 347Q217 355 217 365Q217 377 234 383Q251 389 279 392Q307 395 340.5 399.5Q374 404 407.5 413.5Q441 423 469 441Q497 459 514 489.5Q531 520 531 567Q531 616 500 658.5Q469 701 406 726.5Q343 752 248 752ZM916 742V645L900 619V435Q900 395 875.5 374Q851 353 796 353Q759 353 721 364.5Q683 376 656 396L584 247Q632 217 699 201Q766 185 830 185Q971 185 1048.5 248Q1126 311 1126 448V742ZM761 752Q694 752 649 729Q604 706 581 667.5Q558 629 558 582Q558 529 585 492Q612 455 667.5 436Q723 417 808 417H922V526H844Q808 526 791.5 537.5Q775 549 775 572Q775 591 789.5 603.5Q804 616 829 616Q852 616 871.5 603.5Q891 591 900 564L929 631Q916 692 874 722Q832 752 761 752ZM1210 742V195H1425V355L1382 309Q1414 247 1468.5 216Q1523 185 1590 185Q1653 185 1704 210.5Q1755 236 1784.5 290Q1814 344 1814 430V742H1588V469Q1588 418 1570 396.5Q1552 375 1521 375Q1498 375 1478.5 385.5Q1459 396 1447.5 420Q1436 444 1436 485V742ZM2148 752Q2077 752 2016.5 717.5Q1956 683 1920 619.5Q1884 556 1884 468Q1884 380 1920 316.5Q1956 253 2016.5 219Q2077 185 2148 185Q2220 185 2266 215.5Q2312 246 2334 308.5Q2356 371 2356 468Q2356 566 2335.5 629Q2315 692 2269.5 722Q2224 752 2148 752ZM2202 576Q2227 576 2247 564Q2267 552 2279 527.5Q2291 503 2291 468Q2291 432 2279 408.5Q2267 385 2247 373Q2227 361 2202 361Q2177 361 2157 373Q2137 385 2125 408.5Q2113 432 2113 468Q2113 503 2125 527.5Q2137 552 2157 564Q2177 576 2202 576ZM2298 742V668L2297 468L2287 268V0H2513V742ZM2964 752Q2889 752 2843 722Q2797 692 2776.5 629Q2756 566 2756 468Q2756 371 2778 308.5Q2800 246 2846.5 215.5Q2893 185 2964 185Q3036 185 3096 219Q3156 253 3192 316.5Q3228 380 3228 468Q3228 556 3192 619.5Q3156 683 3096 717.5Q3036 752 2964 752ZM2599 742V0H2825V268L2815 468L2814 668V742ZM2910 576Q2935 576 2955 564Q2975 552 2987 527.5Q2999 503 2999 468Q2999 432 2987 408.5Q2975 385 2955 373Q2935 361 2910 361Q2885 361 2865 373Q2845 385 2833 408.5Q2821 432 2821 468Q2821 503 2833 527.5Q2845 552 2865 564Q2885 576 2910 576ZM3574 752Q3481 752 3409.5 715.5Q3338 679 3297 615Q3256 551 3256 468Q3256 385 3297 321Q3338 257 3409.5 221Q3481 185 3574 185Q3667 185 3739 221Q3811 257 3851.5 321Q3892 385 3892 468Q3892 551 3851.5 615Q3811 679 3739 715.5Q3667 752 3574 752ZM3574 576Q3599 576 3619 564Q3639 552 3651 527.5Q3663 503 3663 468Q3663 432 3651 408.5Q3639 385 3619 373Q3599 361 3574 361Q3549 361 3529 373Q3509 385 3497 408.5Q3485 432 3485 468Q3485 503 3497 527.5Q3509 552 3529 564Q3549 576 3574 576ZM3875 742 4133 404 4127 534 3881 195H4136L4257 376L4163 383L4296 195H4533L4286 523V398L4538 742H4279L4154 549L4249 562L4120 742Z" fill="#161a23"/><g transform="translate(0 1708.3) scale(1.1164)"><path d="M248 10Q178 10 110 -5Q42 -20 0 -44L62 -193Q101 -170 152.5 -157Q204 -144 253 -144Q294 -144 308.5 -151Q323 -158 323 -170Q323 -182 306 -187.5Q289 -193 261 -196Q233 -199 199.5 -203.5Q166 -208 132 -217Q98 -226 70 -244Q42 -262 25 -292.5Q8 -323 8 -370Q8 -422 39.5 -464Q71 -506 133.5 -531.5Q196 -557 288 -557Q348 -557 408 -546Q468 -535 511 -512L449 -363Q407 -386 366.5 -394.5Q326 -403 291 -403Q248 -403 232.5 -395Q217 -387 217 -377Q217 -365 234 -359Q251 -353 279 -350Q307 -347 340.5 -342.5Q374 -338 407.5 -328.5Q441 -319 469 -301Q497 -283 514 -252.5Q531 -222 531 -175Q531 -126 500 -83.5Q469 -41 406 -15.5Q343 10 248 10ZM849 10Q736 10 673 -44.5Q610 -99 610 -212V-670H836V-214Q836 -189 849.5 -175Q863 -161 883 -161Q912 -161 934 -176L988 -19Q962 -4 925.5 3Q889 10 849 10ZM535 -382V-547H948V-382ZM1259 10Q1194 10 1141.5 -16.5Q1089 -43 1059 -99.5Q1029 -156 1029 -245V-547H1255V-284Q1255 -226 1274 -203Q1293 -180 1326 -180Q1346 -180 1363.5 -190.5Q1381 -201 1392 -225.5Q1403 -250 1403 -290V-547H1629V0H1414V-158L1457 -115Q1428 -51 1374.5 -20.5Q1321 10 1259 10ZM1955 10Q1884 10 1823.5 -24.5Q1763 -59 1727 -122.5Q1691 -186 1691 -274Q1691 -362 1727 -425.5Q1763 -489 1823.5 -523Q1884 -557 1955 -557Q2027 -557 2073 -526.5Q2119 -496 2141 -433.5Q2163 -371 2163 -274Q2163 -176 2142.5 -113Q2122 -50 2076.5 -20Q2031 10 1955 10ZM2009 -166Q2034 -166 2054 -178Q2074 -190 2086 -214.5Q2098 -239 2098 -274Q2098 -310 2086 -333.5Q2074 -357 2054 -369Q2034 -381 2009 -381Q1984 -381 1964 -369Q1944 -357 1932 -333.5Q1920 -310 1920 -274Q1920 -239 1932 -214.5Q1944 -190 1964 -178Q1984 -166 2009 -166ZM2105 0V-74L2104 -274L2094 -474V-742H2320V0ZM3193 10Q3100 10 3028.5 -26.5Q2957 -63 2916 -127Q2875 -191 2875 -274Q2875 -357 2916 -421Q2957 -485 3028.5 -521Q3100 -557 3193 -557Q3286 -557 3358 -521Q3430 -485 3470.5 -421Q3511 -357 3511 -274Q3511 -191 3470.5 -127Q3430 -63 3358 -26.5Q3286 10 3193 10ZM3193 -166Q3218 -166 3238 -178Q3258 -190 3270 -214.5Q3282 -239 3282 -274Q3282 -310 3270 -333.5Q3258 -357 3238 -369Q3218 -381 3193 -381Q3168 -381 3148 -369Q3128 -357 3116 -333.5Q3104 -310 3104 -274Q3104 -239 3116 -214.5Q3128 -190 3148 -178Q3168 -166 3193 -166ZM3782 10Q3712 10 3644 -5Q3576 -20 3534 -44L3596 -193Q3635 -170 3686.5 -157Q3738 -144 3787 -144Q3828 -144 3842.5 -151Q3857 -158 3857 -170Q3857 -182 3840 -187.5Q3823 -193 3795 -196Q3767 -199 3733.5 -203.5Q3700 -208 3666 -217Q3632 -226 3604 -244Q3576 -262 3559 -292.5Q3542 -323 3542 -370Q3542 -422 3573.5 -464Q3605 -506 3667.5 -531.5Q3730 -557 3822 -557Q3882 -557 3942 -546Q4002 -535 4045 -512L3983 -363Q3941 -386 3900.5 -394.5Q3860 -403 3825 -403Q3782 -403 3766.5 -395Q3751 -387 3751 -377Q3751 -365 3768 -359Q3785 -353 3813 -350Q3841 -347 3874.5 -342.5Q3908 -338 3941.5 -328.5Q3975 -319 4003 -301Q4031 -283 4048 -252.5Q4065 -222 4065 -175Q4065 -126 4034 -83.5Q4003 -41 3940 -15.5Q3877 10 3782 10Z" fill="#49bdb3"/><g transform="translate(2382.0 0)"><path d="M32.2 -450.0H427.8a32.2 32.2 0 0 1 32.2 32.2V-32.2a32.2 32.2 0 0 1 -32.2 32.2H312.79999999999995V-142.20000000000002a82.79999999999998 82.79999999999998 0 0 0 -165.59999999999997 0V0H32.2a32.2 32.2 0 0 1 -32.2 -32.2V-417.8a32.2 32.2 0 0 1 32.2 -32.2Z" fill="#5d78e8"/><g transform="rotate(-6 230 -490)"><path d="M13.8 -519.0H446.2L230.0 -715.5Z" fill="#f28a62" stroke="#f28a62" stroke-width="46.0" stroke-linejoin="round"/></g></g></g></svg></a>
+  <a class="btn" href="#get-involved">I want to join</a>
+</header>
+<a class="back" id="back" href="#top" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 1048 1048" aria-hidden="true"><g transform="translate(242 845) scale(0.92)"><path d="M39.2 -450.0H520.8a39.2 39.2 0 0 1 39.2 39.2V-39.2a39.2 39.2 0 0 1 -39.2 39.2H380.79999999999995V-124.20000000000002a100.79999999999998 100.79999999999998 0 0 0 -201.59999999999997 0V0H39.2a39.2 39.2 0 0 1 -39.2 -39.2V-410.8a39.2 39.2 0 0 1 39.2 -39.2Z" fill="#5d78e8"/><g transform="rotate(-6 280 -490)"><path d="M16.8 -534.0H543.2L280.0 -708.0Z" fill="#f28a62" stroke="#f28a62" stroke-width="56.0" stroke-linejoin="round"/></g></g></svg>Back to town</a>
+
+<main id="top">
+<section class="hero">
+  <div class="sky">
+    <h1><span>Ideas don't become companies </span><span>in classrooms.</span></h1>
+    <div class="say"><p class="lead">Kids in grades 4 to 7 turn an idea into <span class="hl">a real company</span> in just ten days. Free, in person in NYC or virtual.</p></div>
+  </div>
+  <nav class="town" aria-label="Explore the town"><svg viewBox="0 0 1600 590" id="town"></svg></nav>
+</section>
+
+<section class="dig" aria-label="The program at a glance"><div class="wrap"><ul class="facts">
+  <li><b>10</b><span>sessions</span></li>
+  <li><b>45-90</b><span>minutes each</span></li>
+  <li><b>3-15</b><span>students per group</span></li>
+  <li><b>$0</b><span>to join</span></li>
+</ul></div></section>
+
+<section class="band" id="modules">
+  <div class="wrap">
+    <div class="top">
+      <h2>Ten modules. One business by the end.</h2>
+      <p class="lead">Pick one idea on day one and carry it all the way to Demo Day. Tap a module to see inside.</p>
+    </div>
+    <div class="board" id="mods"></div>
+  </div>
+</section>
+
+<section class="band quiet" id="builders">
+  <div class="wrap">
+    <div class="top">
+      <h2>What type of builder are you?</h2>
+      <p class="lead">Every founder starts with a quiz to find out. Tap one to meet them.</p>
+    </div>
+    <div class="bt" id="bt"></div>
+  </div>
+</section>
+
+<section class="band demo" id="demo-day">
+  <div class="wrap">
+    <div>
+      <h2>Demo Day</h2>
+      <p class="say">By day ten, students aren't presenting a plan. They're showing something they made.</p>
+    </div>
+    <div class="panel">
+      <ul>
+        <li>A 5-minute live pitch</li>
+        <li>A working build guests can try</li>
+        <li>Live Q&amp;A, no script</li>
+        <li>A real audience</li>
+      </ul>
+      <details class="more"><summary class="pm">How the day runs</summary><div><ol>
+        <li>Doors open: guests arrive and browse</li>
+        <li>Welcome: intro to Sandbox Studios</li>
+        <li>Pitches: 5 minutes per founder</li>
+        <li>Shop + Q&amp;A: guests browse, ask, and order</li>
+        <li>Close: certificates</li>
+      </ol></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="top"><h2>Ten days in. Four things out.</h2></div>
+    <ul class="shelf" id="take"></ul>
+  </div>
+</section>
+
+<section class="band quiet" id="student-ideas">
+  <div class="wrap">
+    <div class="top">
+      <h2>Real ideas, being built right now.</h2>
+      <p class="lead">From our first cohort, still underway.</p>
+    </div>
+    <div class="two">
+      <article><h3>Figure skating bag charms</h3><p>3D printed charms for skaters' bags, with proceeds going to local animal shelters.</p></article>
+      <article><h3>Shock grips</h3><p>Grips built to absorb shock, sold to raise money for fighting food insecurity.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" style="background:var(--paper)">
+  <div class="wrap">
+    <p class="mission">The mission isn't to make every kid start a company. It's to prove to them, early, while it's still cheap to fail, that <span class="hl">their big ideas are allowed to leave their notebook.</span></p>
+    <details class="more"><summary class="pm">Why this exists</summary><div>
+      <p>Most kids get told to wait until they're older to build something real. Younger kids come up with some of the best and most creative ideas all the time, then get handed a worksheet about entrepreneurship instead of an actual shot at building one. Somewhere between "that's a great idea!" and being taken seriously, most kids get the message that big thinking is for later.</p>
+      <p>Sandbox Studios exists because that gap is fixable right now, not someday. Give a kid ten days, a few people to test their idea on, and a room that isn't obligated to clap for them, and they'll build something that actually works. Not a pretend version of entrepreneurship.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="band who" id="about">
+  <div class="wrap two">
+    <article>
+      <p class="hand">hi, I'm Mia!</p>
+      <h3>Built by a student, for students.</h3>
+      <p>I'm a high school student in NYC. I write every lesson and teach every session myself, so younger kids get a real shot at building something, not just a worksheet about it.</p>
+    </article>
+    <article>
+      <p class="hand">have a space?</p>
+      <h3>Host a session.</h3>
+      <p>Libraries, community centers, Ys and youth programs: we bring the materials and the teaching. You bring a room and help spread the word.</p>
+      <a class="btn" href="mailto:miasachdev15@gmail.com?subject=Hosting%20Sandbox%20Studios">miasachdev15@gmail.com</a>
+    </article>
+  </div>
+</section>
+
+<section class="band join" id="get-involved">
+  <div class="wrap">
+    <div>
+      <h2>Want in? Tell us a little about you.</h2>
+      <p class="lead">Quick form. We'll read every one. It's free, and you don't need any experience.</p>
+    </div>
+    <div class="house"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M74 2h8v14h-8Z" fill="#9479d8"/><path d="M0 20 50 0l50 20Z" fill="#f28a62"/></svg>
+    <form id="f" novalidate>
+      <label class="f" for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
+      <label class="f" for="grade">Grade
+        <select id="grade" name="grade" required>
+          <option value="">Pick one</option>
+        </select>
+      </label>
+      <label class="f" for="school">School<input id="school" name="school" required></label>
+      <label class="f" for="contact"><span>Your email or phone <em>(optional)</em></span><input id="contact" name="contact"></label>
+      <fieldset>
+        <legend>Which days are you usually free?</legend>
+        <div class="tg" id="days"></div>
+      </fieldset>
+      <fieldset>
+        <legend>What times work best?</legend>
+        <div class="tg" id="times"></div>
+      </fieldset>
+      <label class="f w" for="sched"><span>Anything else about your schedule? <em>(optional)</em></span><input id="sched" name="sched"></label>
+      <div class="parent">
+        <p>Parent or guardian</p>
+        <label class="f" for="pname">Name<input id="pname" name="pname" required></label>
+        <label class="f" for="pemail">Email<input id="pemail" name="pemail" type="email" required></label>
+      </div>
+      <label class="f w" for="whyj">Why do you want to join?<textarea id="whyj" name="whyj" maxlength="500" required></textarea><span class="cnt" id="cnt">0/500</span></label>
+      <label class="hp" aria-hidden="true">Website<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit" id="send">Send it in</button>
+      <p class="msg" id="msg" role="status">We read every sign-up and follow up with a parent or guardian.</p>
+    </form></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 4586 1768" role="img" aria-label="Sandbox Studios"><path d="M248 752Q178 752 110 737Q42 722 0 698L62 549Q101 572 152.5 585Q204 598 253 598Q294 598 308.5 591Q323 584 323 572Q323 560 306 554.5Q289 549 261 546Q233 543 199.5 538.5Q166 534 132 525Q98 516 70 498Q42 480 25 449.5Q8 419 8 372Q8 320 39.5 278Q71 236 133.5 210.5Q196 185 288 185Q348 185 408 196Q468 207 511 230L449 379Q407 356 366.5 347.5Q326 339 291 339Q248 339 232.5 347Q217 355 217 365Q217 377 234 383Q251 389 279 392Q307 395 340.5 399.5Q374 404 407.5 413.5Q441 423 469 441Q497 459 514 489.5Q531 520 531 567Q531 616 500 658.5Q469 701 406 726.5Q343 752 248 752ZM916 742V645L900 619V435Q900 395 875.5 374Q851 353 796 353Q759 353 721 364.5Q683 376 656 396L584 247Q632 217 699 201Q766 185 830 185Q971 185 1048.5 248Q1126 311 1126 448V742ZM761 752Q694 752 649 729Q604 706 581 667.5Q558 629 558 582Q558 529 585 492Q612 455 667.5 436Q723 417 808 417H922V526H844Q808 526 791.5 537.5Q775 549 775 572Q775 591 789.5 603.5Q804 616 829 616Q852 616 871.5 603.5Q891 591 900 564L929 631Q916 692 874 722Q832 752 761 752ZM1210 742V195H1425V355L1382 309Q1414 247 1468.5 216Q1523 185 1590 185Q1653 185 1704 210.5Q1755 236 1784.5 290Q1814 344 1814 430V742H1588V469Q1588 418 1570 396.5Q1552 375 1521 375Q1498 375 1478.5 385.5Q1459 396 1447.5 420Q1436 444 1436 485V742ZM2148 752Q2077 752 2016.5 717.5Q1956 683 1920 619.5Q1884 556 1884 468Q1884 380 1920 316.5Q1956 253 2016.5 219Q2077 185 2148 185Q2220 185 2266 215.5Q2312 246 2334 308.5Q2356 371 2356 468Q2356 566 2335.5 629Q2315 692 2269.5 722Q2224 752 2148 752ZM2202 576Q2227 576 2247 564Q2267 552 2279 527.5Q2291 503 2291 468Q2291 432 2279 408.5Q2267 385 2247 373Q2227 361 2202 361Q2177 361 2157 373Q2137 385 2125 408.5Q2113 432 2113 468Q2113 503 2125 527.5Q2137 552 2157 564Q2177 576 2202 576ZM2298 742V668L2297 468L2287 268V0H2513V742ZM2964 752Q2889 752 2843 722Q2797 692 2776.5 629Q2756 566 2756 468Q2756 371 2778 308.5Q2800 246 2846.5 215.5Q2893 185 2964 185Q3036 185 3096 219Q3156 253 3192 316.5Q3228 380 3228 468Q3228 556 3192 619.5Q3156 683 3096 717.5Q3036 752 2964 752ZM2599 742V0H2825V268L2815 468L2814 668V742ZM2910 576Q2935 576 2955 564Q2975 552 2987 527.5Q2999 503 2999 468Q2999 432 2987 408.5Q2975 385 2955 373Q2935 361 2910 361Q2885 361 2865 373Q2845 385 2833 408.5Q2821 432 2821 468Q2821 503 2833 527.5Q2845 552 2865 564Q2885 576 2910 576ZM3574 752Q3481 752 3409.5 715.5Q3338 679 3297 615Q3256 551 3256 468Q3256 385 3297 321Q3338 257 3409.5 221Q3481 185 3574 185Q3667 185 3739 221Q3811 257 3851.5 321Q3892 385 3892 468Q3892 551 3851.5 615Q3811 679 3739 715.5Q3667 752 3574 752ZM3574 576Q3599 576 3619 564Q3639 552 3651 527.5Q3663 503 3663 468Q3663 432 3651 408.5Q3639 385 3619 373Q3599 361 3574 361Q3549 361 3529 373Q3509 385 3497 408.5Q3485 432 3485 468Q3485 503 3497 527.5Q3509 552 3529 564Q3549 576 3574 576ZM3875 742 4133 404 4127 534 3881 195H4136L4257 376L4163 383L4296 195H4533L4286 523V398L4538 742H4279L4154 549L4249 562L4120 742Z" fill="#161a23"/><g transform="translate(0 1708.3) scale(1.1164)"><path d="M248 10Q178 10 110 -5Q42 -20 0 -44L62 -193Q101 -170 152.5 -157Q204 -144 253 -144Q294 -144 308.5 -151Q323 -158 323 -170Q323 -182 306 -187.5Q289 -193 261 -196Q233 -199 199.5 -203.5Q166 -208 132 -217Q98 -226 70 -244Q42 -262 25 -292.5Q8 -323 8 -370Q8 -422 39.5 -464Q71 -506 133.5 -531.5Q196 -557 288 -557Q348 -557 408 -546Q468 -535 511 -512L449 -363Q407 -386 366.5 -394.5Q326 -403 291 -403Q248 -403 232.5 -395Q217 -387 217 -377Q217 -365 234 -359Q251 -353 279 -350Q307 -347 340.5 -342.5Q374 -338 407.5 -328.5Q441 -319 469 -301Q497 -283 514 -252.5Q531 -222 531 -175Q531 -126 500 -83.5Q469 -41 406 -15.5Q343 10 248 10ZM849 10Q736 10 673 -44.5Q610 -99 610 -212V-670H836V-214Q836 -189 849.5 -175Q863 -161 883 -161Q912 -161 934 -176L988 -19Q962 -4 925.5 3Q889 10 849 10ZM535 -382V-547H948V-382ZM1259 10Q1194 10 1141.5 -16.5Q1089 -43 1059 -99.5Q1029 -156 1029 -245V-547H1255V-284Q1255 -226 1274 -203Q1293 -180 1326 -180Q1346 -180 1363.5 -190.5Q1381 -201 1392 -225.5Q1403 -250 1403 -290V-547H1629V0H1414V-158L1457 -115Q1428 -51 1374.5 -20.5Q1321 10 1259 10ZM1955 10Q1884 10 1823.5 -24.5Q1763 -59 1727 -122.5Q1691 -186 1691 -274Q1691 -362 1727 -425.5Q1763 -489 1823.5 -523Q1884 -557 1955 -557Q2027 -557 2073 -526.5Q2119 -496 2141 -433.5Q2163 -371 2163 -274Q2163 -176 2142.5 -113Q2122 -50 2076.5 -20Q2031 10 1955 10ZM2009 -166Q2034 -166 2054 -178Q2074 -190 2086 -214.5Q2098 -239 2098 -274Q2098 -310 2086 -333.5Q2074 -357 2054 -369Q2034 -381 2009 -381Q1984 -381 1964 -369Q1944 -357 1932 -333.5Q1920 -310 1920 -274Q1920 -239 1932 -214.5Q1944 -190 1964 -178Q1984 -166 2009 -166ZM2105 0V-74L2104 -274L2094 -474V-742H2320V0ZM3193 10Q3100 10 3028.5 -26.5Q2957 -63 2916 -127Q2875 -191 2875 -274Q2875 -357 2916 -421Q2957 -485 3028.5 -521Q3100 -557 3193 -557Q3286 -557 3358 -521Q3430 -485 3470.5 -421Q3511 -357 3511 -274Q3511 -191 3470.5 -127Q3430 -63 3358 -26.5Q3286 10 3193 10ZM3193 -166Q3218 -166 3238 -178Q3258 -190 3270 -214.5Q3282 -239 3282 -274Q3282 -310 3270 -333.5Q3258 -357 3238 -369Q3218 -381 3193 -381Q3168 -381 3148 -369Q3128 -357 3116 -333.5Q3104 -310 3104 -274Q3104 -239 3116 -214.5Q3128 -190 3148 -178Q3168 -166 3193 -166ZM3782 10Q3712 10 3644 -5Q3576 -20 3534 -44L3596 -193Q3635 -170 3686.5 -157Q3738 -144 3787 -144Q3828 -144 3842.5 -151Q3857 -158 3857 -170Q3857 -182 3840 -187.5Q3823 -193 3795 -196Q3767 -199 3733.5 -203.5Q3700 -208 3666 -217Q3632 -226 3604 -244Q3576 -262 3559 -292.5Q3542 -323 3542 -370Q3542 -422 3573.5 -464Q3605 -506 3667.5 -531.5Q3730 -557 3822 -557Q3882 -557 3942 -546Q4002 -535 4045 -512L3983 -363Q3941 -386 3900.5 -394.5Q3860 -403 3825 -403Q3782 -403 3766.5 -395Q3751 -387 3751 -377Q3751 -365 3768 -359Q3785 -353 3813 -350Q3841 -347 3874.5 -342.5Q3908 -338 3941.5 -328.5Q3975 -319 4003 -301Q4031 -283 4048 -252.5Q4065 -222 4065 -175Q4065 -126 4034 -83.5Q4003 -41 3940 -15.5Q3877 10 3782 10Z" fill="#49bdb3"/><g transform="translate(2382.0 0)"><path d="M32.2 -450.0H427.8a32.2 32.2 0 0 1 32.2 32.2V-32.2a32.2 32.2 0 0 1 -32.2 32.2H312.79999999999995V-142.20000000000002a82.79999999999998 82.79999999999998 0 0 0 -165.59999999999997 0V0H32.2a32.2 32.2 0 0 1 -32.2 -32.2V-417.8a32.2 32.2 0 0 1 32.2 -32.2Z" fill="#5d78e8"/><g transform="rotate(-6 230 -490)"><path d="M13.8 -519.0H446.2L230.0 -715.5Z" fill="#f28a62" stroke="#f28a62" stroke-width="46.0" stroke-linejoin="round"/></g></g></g></svg></a>
+    <ul>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#builders">Builders</a></li>
+      <li><a href="#demo-day">Demo Day</a></li>
+      <li><a href="#student-ideas">Student Ideas</a></li>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#get-involved">Get Involved</a></li>
+    </ul>
+    <small>© 2026 Sandbox Studios. Ideas don't become companies in classrooms.</small>
+  </div>
+</footer>
+
+<script>
+{
+  const T='#49bdb3',B='#5d78e8',P='#9479d8',O='#f28a62',K='#161a23',W='#ffffff';
+  const $=id=>document.getElementById(id);
+  const esc=t=>t.replace(/&/g,'&amp;');
+  const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  const path=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+  const line=(d,c=K,w=6)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const at=(x,y,s,g)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+
+  // block people: 200 x 200, feet at y=196
+  const face=(x,y)=>`<circle cx="${x-15}" cy="${y}" r="10" fill="${W}"/><circle cx="${x+15}" cy="${y}" r="10" fill="${W}"/><circle cx="${x-12}" cy="${y+1}" r="5" fill="${K}"/><circle cx="${x+18}" cy="${y+1}" r="5" fill="${K}"/>`+line(`M${x-10} ${y+20}q12 11 24 0`,K,5);
+  const legs=line('M78 160v32h-10M112 160v32h10');
+  const who={
+    designer:legs+line('M130 120q22 4 28-14')+path('M42 164V88a53 53 0 0 1 106 0v76Z',B)+face(95,92)+`<g transform="rotate(24 160 78)">${rect(151,34,20,72,T)}${path('M151 34h20l-10-24Z',W)}${path('M157 20h8l-4-10Z',K)}${rect(151,100,20,12,K,3)}</g>`+line('M48 122q-20 10-14 28'),
+    helper:legs+`<circle cx="95" cy="112" r="56" fill="${P}"/>`+face(95,96)+path('M95 176c-34-20-40-34-34-46 8-14 26-12 34 2 8-14 26-16 34-2 6 12 0 26-34 46Z',W)+line('M46 134q4 16 22 14M144 134q-4 16-22 14'),
+    promoter:legs+path('M34 164 95 44 156 164Z',O)+face(95,118)+line('M134 126q14-4 16-18')+path('M142 84l44-28v66l-44-22Z',W)+rect(130,82,16,20,K,4)+line('M50 134q-22-4-26-24'),
+    inventor:legs+rect(42,68,106,96,T,14)+face(95,108)+line('M95 68V54',K,6)+`<circle cx="95" cy="30" r="22" fill="${O}"/>`+rect(85,48,20,12,K,3)+line('M148 124q18-2 18-20M42 124q-18-2-18-20')+line('M166 104v-18M156 74q0 12 10 12t10-12',K,8),
+    changemaker:legs+path(Array.from({length:16},(_,i)=>{const a=Math.PI*i/8-Math.PI/2,r=i%2?46:64;return(i?'L':'M')+(95+r*Math.cos(a)).toFixed(1)+' '+(108+r*Math.sin(a)).toFixed(1)}).join('')+'Z',P)+face(95,100)+line('M138 124q16 0 24-10')+line('M164 150V20',K,6)+path('M164 20c-18-12-34 10-58-2v38c24 12 40-10 58 2Z',W)+line('M52 126q-20 0-24 18'),
+    maker:legs+path('M40 64h30a14 14 0 1 1 28 0h50v100H40Z',B)+face(95,108)+line('M148 126q16-2 18-18')+rect(161,46,10,70,K,4)+rect(142,34,48,24,K,5)+line('M40 126q-18 6-16 24')};
+
+  // the town: every building is a link to its section
+  const sign=(x,y,w,t,c=W,z=24)=>rect(x-w/2,y,w,48,c,8)+`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="${z}" fill="${K}">${t}</text>`;
+  const go=(id,label,g)=>`<a href="#${id}" aria-label="${label}"><g class="up">${g}</g></a>`;
+  const scal=(x,y,n,w,h,a,b)=>Array.from({length:n},(_,i)=>path(`M${x+i*w} ${y}h${w}v${h}a${w/2} ${w/2} 0 0 1-${w} 0Z`,i%2?b:a)).join('');
+  const tc=[T,P,O,B,T,P,O,B,T,O],dx=[0,10,-6,8,-4,12,-8,6,0,8];
+  const tower=tc.map((c,i)=>{const y=512-i*42;return rect(70+dx[i],y,118,42,c,6)+`<text x="${129+dx[i]}" y="${y+30}" text-anchor="middle" font-size="23" fill="${c===B?W:K}">${i+1}</text>`}).join('');
+  $('town').innerHTML=
+    go('modules','See the ten modules',tower+line('M262 552V470',K,8)+sign(262,430,146,'Modules',T))+
+    `<text class="cue" x="236" y="176" fill="${K}"><tspan x="236">pick a building</tspan><tspan x="236" dy="34">to look inside</tspan></text>`+line('M292 226q6 40 48 56M340 282l-18 2M340 282l-6-17',K,4)+
+    go('builders','Meet the six builder types',path('M368 556V356a112 112 0 0 1 224 0v200Z',P)+rect(404,364,60,60,W,30)+rect(496,364,60,60,W,30)+path('M448 556v-46a32 32 0 0 1 64 0v46Z',K)+sign(480,288,150,'Builders'))+
+    go('demo-day','See Demo Day',rect(672,290,232,240,B)+path('M672 290h54q0 150-40 216h-14ZM904 290h-54q0 150 40 216h14Z',O)+at(738,400,.55,who.promoter.replace(O,T))+rect(652,508,272,50,K,6)+scal(660,284,8,32,18,O,W)+sign(788,232,176,'Demo Day'))+
+    go('student-ideas','See student ideas',at(56,0,1,rect(908+16,384,176,176,T)+rect(938,424,82,76,W,6)+line('M979 424v14',K,4)+path('M979 438l7 15 17 2-12 12 3 16-15-8-15 8 3-16-12-12 17-2Z',P)+rect(1036,430,48,130,P,4)+scal(914,356,7,28,26,O,W)+sign(1012,304,196,'Student ideas',W,22)))+
+
+    go('why','Why Sandbox Studios exists',line('M1284 556v-60M1356 556v-60',K,8)+rect(1250,356,142,152,W,8)+rect(1250,356,24,152,P,6)+`<text x="1333" y="444" text-anchor="middle" font-size="30" fill="${K}">Why?</text>`)+
+    go('get-involved','Sign up',rect(1500,292,30,70,P)+rect(1424,392,156,170,B)+path('M1406 396h192L1502 286Z',O)+path('M1470 562v-84a32 32 0 0 1 64 0v84Z',W)+`<circle cx="1522" cy="520" r="5" fill="${K}"/>`+sign(1502,404,106,'Join',T))+
+    path('M0 556q200-18 400 0t400 0 400 0 400 0v36H0Z',O);
+
+  // make each building's whole area clickable, gaps included
+  $('town').querySelectorAll('a').forEach(l=>{const b=l.getBBox();l.insertAdjacentHTML('afterbegin',`<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" fill="none" pointer-events="all"/>`)});
+
+  const near=new Set(),seen=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target));$('back').hidden=near.size>0});
+  seen.observe(document.querySelector('.hero'));seen.observe($('get-involved'));
+
+
+  const mods=[
+    ['Idea Generation','Founder Foundations, the builder-type quiz, brainstorming, and a first pitch to the class.','A builder type, a founder story, and one chosen idea',['Founder','Founder story']],
+    ['Customer & Market','Defining an ideal customer and mapping out the competition.','An ideal customer avatar and a competitor scan',['Ideal customer avatar','Early adopters','Competitor']],
+    ['Prototype Design','Sketching, planning materials, and building a first rough version.','A Build Guide: sketch, versions, materials, and steps',['Prototype','MVP','Iteration']],
+    ['Brand Development','Name, color palette, logo, and slogan.','A name, colors, fonts, logo, slogan, and one-sentence brand',['Brand identity','Hex code','Wordmark']],
+    ['Marketing Strategies','Social media, flyers, school ads, and outreach.','A finished flyer, an outreach plan, and a call to action',['Call to action','Conversion','Objection']],
+    ['Business Model & Pricing','Business model types, profit vs. revenue, and pricing strategy.','A unit cost, a price, a margin, and a break-even number',['Unit cost','Margin','Break-even']],
+    ['Product Development & Packaging','Building the real product and making it feel finished.','A finished, packaged product',['Production','Quality control','Batch']],
+    ['Website Building','A simple storefront: home, product, about, buy, written and built by the student.','A live storefront page',['Copywriting','User testing','Keywords']],
+    ['Pitch Creation & Rehearsal','Writing a 5-minute pitch and rehearsing it with feedback.','A rehearsed 5-minute pitch and Q&A answers',['Hook','Value proposition','Traction']],
+    ['Demo Day','The live pitch, in front of real guests.','A real audience, real orders, and a next step',['Sales log','Next step']]];
+  const mod=([t,d,o,v],i)=>`<li class="sq"><details><summary><b>${i+1}</b><h3 class="pm">${esc(t)}</h3></summary><p>${d}</p><p><strong>Walk out with:</strong> ${esc(o[0].toLowerCase()+o.slice(1))}</p><p><strong>Founder words:</strong> ${v.map(w=>w==='MVP'?w:w.toLowerCase()).join(', ')}</p></details></li>`;
+  $('mods').innerHTML=[0,1].map(n=>`<ol class="row${n?' end':''}" start="${n*5+1}">${mods.slice(n*5,n*5+5).map((m,k)=>mod(m,n*5+k)).join('')}</ol>`).join('');
+
+  const bts=[
+    ['designer','The Designer',O,'You love turning ideas into things people can see, use, or wear. You notice fonts, colors, and layouts that other people scroll right past.','making things people actually want to show off'],
+    ['helper','The Helper',T,'You love making things easier for someone else. You notice a friend is stressed before they say anything, and you are already thinking about how to fix it.','making people feel taken care of'],
+    ['promoter','The Promoter',P,'You love getting people together and getting them excited. If nobody has heard about it, it doesn\'t matter how good it is, so you make sure everyone knows.','turning any room into a party worth showing up to'],
+    ['inventor','The Inventor','#f8f4ee','You love figuring out how things work and fixing what\'s broken. You\'d rather spend the extra hour solving it right than ship something that mostly works.','cracking problems other people give up on'],
+    ['changemaker','The Changemaker',O,'You care about causes bigger than yourself. You build things that make a real difference, not just things that sell.','turning a cause into something people actually act on'],
+    ['maker','The Maker',T,'You love creating physical things with your hands. An idea doesn\'t feel finished until it exists somewhere outside your head.','turning raw materials into something real']];
+  $('bt').innerHTML=bts.map(([k,n,,d,s])=>`<details class="b"><summary><svg viewBox="0 0 200 200" aria-hidden="true">${who[k]}</svg><h3 class="pm">${n}</h3></summary><p>${d}</p><p><strong>Superpower:</strong> ${s}</p></details>`).join('');
+
+  const tk=[
+    ['A real product','Made, packaged and priced',
+      rect(34,70,152,110,O)+path('M34 70 54 36h112l20 34Z',W)+rect(96,36,28,144,T)+line('M110 36C84 4 66 22 84 34ZM110 36c26-32 44-14 26-2Z',T,9)+`<g transform="rotate(-8 162 146)">${rect(140,130,52,30,W,5)}<text x="166" y="152" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="20" fill="${K}">$</text><circle cx="148" cy="145" r="3" fill="${K}"/></g>`],
+    ['A live website','Written and built by you',
+      rect(22,30,176,124,K,10)+rect(32,40,156,104,W,3)+rect(32,40,156,20,B)+`<circle cx="42" cy="50" r="4" fill="${W}"/><circle cx="54" cy="50" r="4" fill="${W}"/>`+rect(42,70,64,64,T,5)+path('M58 122V98a16 16 0 0 1 32 0v24Z',W)+rect(116,72,62,9,K,3)+rect(116,88,50,6,'#8a8d99',3)+rect(116,100,56,6,'#8a8d99',3)+rect(116,116,46,18,O,5)+path('M4 180l18-26h176l18 26Z','#8a8d99')],
+    ['A brand & its story','Name, logo, colors, slogan',
+      rect(60,24,8,156,K)+path('M68 30h118l-24 38 24 38H68Z',P)+path('M112 42l8 17 19 3-14 13 4 19-17-9-17 9 4-19-14-13 19-3Z',W)+rect(38,166,52,14,O,4)+rect(112,150,22,30,T)+rect(134,150,22,30,O)+rect(156,150,22,30,B)],
+    ['A plan to keep going','A 90-day roadmap',
+      path('M20 60l60-24v120l-60 24Z',T)+path('M80 36l60 24v120l-60-24Z',W)+path('M140 60l60-24v120l-60 24Z',T)+`<path d="M40 146C64 96 96 150 112 112S148 100 172 78" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/>`+path('M172 80c-22-28-18-52 0-52s22 24 0 52Z',O)+`<circle cx="172" cy="46" r="7" fill="${W}"/><circle cx="40" cy="146" r="9" fill="${O}"/>`]];
+  $('take').innerHTML=tk.map(([t,d,s])=>`<li><svg viewBox="0 0 220 180" aria-hidden="true">${s}</svg><i></i><div><h3>${esc(t)}</h3><p>${d}</p></div></li>`).join('');
+
+  const g=$('grade');
+  for(let i=4;i<=7;i++){const o=document.createElement('option');o.value=i+'th';o.textContent=i+'th grade';g.append(o)}
+
+  const tg=(id,arr)=>{$(id).innerHTML=arr.map(d=>`<button type="button" aria-pressed="false">${d}</button>`).join('');
+    $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})};
+  tg('days',['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
+  tg('times',['Mornings','Afternoons','Evenings']);
+
+  const w=$('whyj');w.addEventListener('input',()=>$('cnt').textContent=w.value.length+'/500');
+
+  // Google Apps Script web app URL for the "Sandbox Studios Student Sign-ups" sheet.
+  // Paste the /exec URL from Deploy > New deployment here.
+  const SHEET_URL='';
+  const f=$('f'),m=$('msg'),send=$('send');
+  const say=(t,c)=>{m.textContent=t;m.className='msg'+(c?' '+c:'')};
+  const picked=id=>[...$(id).querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent).join(', ');
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    if(!f.reportValidity())return;
+    if(!SHEET_URL){say("The sign-up form isn't connected yet. Email miasachdev15@gmail.com to sign up.",'err');return}
+    const data=new URLSearchParams({name:$('name').value,grade:$('grade').value,school:$('school').value,contact:$('contact').value,
+      days:picked('days'),times:picked('times'),sched:$('sched').value,pname:$('pname').value,pemail:$('pemail').value,why:$('whyj').value,website:$('website').value});
+    send.disabled=true;send.textContent='Sending…';
+    try{
+      await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:data});
+      say("Got it! Thanks for signing up. We'll reach out to your parent or guardian soon.",'ok');
+      f.reset();$('cnt').textContent='0/500';f.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    }catch(err){
+      say("Couldn't send that. Check your connection and try again, or email miasachdev15@gmail.com.",'err');
+    }finally{send.disabled=false;send.textContent='Send it in'}
+  });
+}
+</script>
+</body>
+</html>
